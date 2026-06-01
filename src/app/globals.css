@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --background: #ffffff;
+  --foreground: #1A1A2E;
+  --card: #ffffff;
+  --card-foreground: #1A1A2E;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #0D6E6E;
+  --radius: 0.75rem;
+  --muted: #F8FAFC;
+  --muted-foreground: #64748B;
+  --accent: #E0F4F4;
+  --accent-foreground: #0D6E6E;
+  --destructive: #EF4444;
+  --destructive-foreground: #ffffff;
+  --font-montserrat: 'Montserrat', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter), 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+    @apply font-bold;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .font-montserrat {
+    font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  }
+
+  .font-inter {
+    font-family: var(--font-inter), 'Inter', sans-serif;
+  }
+
+  .gradient-teal {
+    background: linear-gradient(135deg, #0D6E6E 0%, #0A5757 100%);
+  }
+
+  .gradient-hero {
+    background: linear-gradient(135deg, #0D6E6E 0%, #074040 60%, #1A1A2E 100%);
+  }
+
+  .glass-effect {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  .glass-dark {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(13, 110, 110, 0.1);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #0D6E6E, #1A9696);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(13, 110, 110, 0.15);
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F0F9F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0D6E6E;
+  border-radius: 3px;
+}
+
+/* Smooth scroll offset for fixed header */
+[id] {
+  scroll-margin-top: 80px;
+}
